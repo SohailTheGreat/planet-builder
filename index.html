@@ -52,7 +52,18 @@ main{max-width:950px;margin:auto;padding:15px}
     0 0 60px #48cfff33;
   pointer-events:none;
 }
-  
+
+  .planet-ring {
+  position: absolute;
+  width: 135%;
+  height: 35%;
+  top: 32%;
+  left: -17%;
+  border: var(--ring-thickness, 8px) solid var(--ring-color, #d8b4fe);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  }
 .planet:after{content:"";position:absolute;inset:15% 10%;border-radius:50%;background:radial-gradient(ellipse at 35% 35%,var(--land-color, #70c779) 0 13%,transparent 14%),radial-gradient(ellipse at 65% 65%,var(--land-color, #70c779) 0 17%,transparent 18%);opacity:var(--forest-opacity, .8);}
 .panel{background:#131d38;border:1px solid #263957;border-radius:15px;padding:18px;margin:15px 0}
 h2{font-size:19px;color:#79dfff}
@@ -110,6 +121,10 @@ footer{text-align:center;color:#a8b6ca;padding:25px;font-size:13px}
   margin-top: 20px;
   line-height: 1.8;
 }
+.planet {
+  --ring-color: #d8b4fe;
+  --ring-thickness: 8px;
+}
 </style>
 </head>
 <body>
@@ -121,6 +136,7 @@ footer{text-align:center;color:#a8b6ca;padding:25px;font-size:13px}
 <div class="scene">
   <h2 id="planetTitle">My Planet</h2>
 <div class="planet" id="planet">
+  <div class="planet-ring"></div>
   <span class="clouds"></span>
 </div>
   <div class="planet-info">
@@ -232,6 +248,15 @@ cloudDensity.addEventListener("input", () => {
   
 const $=id=>document.getElementById(id);
 const planet=$("planet");
+  const ringElement = document.querySelector(".planet-ring");
+
+ringColor.addEventListener("input", () => {
+  ringElement.style.setProperty("--ring-color", ringColor.value);
+});
+
+ringThickness.addEventListener("input", () => {
+  ringElement.style.setProperty("--ring-thickness", ringThickness.value + "px");
+});
   $("applyPreset").addEventListener("click", () => {
 
   const preset = $("planetPreset").value;
