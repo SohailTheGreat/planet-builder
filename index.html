@@ -216,6 +216,7 @@ min="0" max="100" value="80">
 <option value="ring">Add rings</option>
 </select>
 <button id="save">💾 Save My Planet</button>
+  <button id="downloadPlanet">📥 Download Planet Image</button>
 <button id="reset">↻ Reset Planet</button>
 <p id="status" aria-live="polite"></p>
 <div class="panel">
@@ -538,6 +539,17 @@ displaySavedPlanets();
   }
 
 });
+$("downloadPlanet").addEventListener("click", () => {
+  const planet = $("planet");
+
+  html2canvas(planet).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "my-planet.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+});
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </body>
 </html>
