@@ -313,6 +313,7 @@ min="0" max="100" value="80">
 </main>
 <footer>Planet Builder © 2026 | Create. Explore. Imagine.</footer>
 <script>
+  const $=id=>document.getElementById(id);
   
 const cloudDensity = $("cloudDensity");
 const clouds = document.querySelector(".clouds");
@@ -321,7 +322,6 @@ cloudDensity.addEventListener("input", () => {
   clouds.style.opacity = cloudDensity.value / 100;
 });
   
-const $=id=>document.getElementById(id);
 const planet=$("planet");
   const ringElement = document.querySelector(".planet-ring");
 
