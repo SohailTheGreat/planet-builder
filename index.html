@@ -64,7 +64,21 @@ main{max-width:950px;margin:auto;padding:15px}
   transform: rotate(-20deg);
   pointer-events: none;
   }
-.planet:after{content:"";position:absolute;inset:15% 10%;border-radius:50%;background:radial-gradient(ellipse at 35% 35%,var(--land-color, #70c779) 0 13%,transparent 14%),radial-gradient(ellipse at 65% 65%,var(--land-color, #70c779) 0 17%,transparent 18%);opacity:var(--forest-opacity, .8);}
+.planet:after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 20% 30%, var(--land-color, #70c779) 0 9%, transparent 10%),
+    radial-gradient(ellipse at 38% 22%, var(--land-color, #70c779) 0 7%, transparent 8%),
+    radial-gradient(ellipse at 65% 28%, var(--land-color, #70c779) 0 12%, transparent 13%),
+    radial-gradient(ellipse at 78% 48%, var(--land-color, #70c779) 0 8%, transparent 9%),
+    radial-gradient(ellipse at 35% 65%, var(--land-color, #70c779) 0 13%, transparent 14%),
+    radial-gradient(ellipse at 65% 75%, var(--land-color, #70c779) 0 10%, transparent 11%);
+  opacity: var(--forest-opacity, .8);
+  pointer-events: none;
+}
 .panel{background:#131d38;border:1px solid #263957;border-radius:15px;padding:18px;margin:15px 0}
 h2{font-size:19px;color:#79dfff}
 label{display:block;margin:14px 0 7px}
@@ -199,6 +213,32 @@ footer{text-align:center;color:#a8b6ca;padding:25px;font-size:13px}
     margin-top: 10px;
   }
 }
+ .planet {
+  overflow: hidden;
+}
+
+.planet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    165deg,
+    transparent 0px,
+    transparent 18px,
+    rgba(255,255,255,0.16) 20px,
+    transparent 23px,
+    transparent 38px
+  );
+  opacity: 0.55;
+  animation: oceanWaves 5s linear infinite;
+}
+
+@keyframes oceanWaves {
+  from { background-position: 0 0; }
+  to { background-position: 80px 0; }
+} 
 </style>
 </head>
 <body>
