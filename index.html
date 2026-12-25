@@ -325,13 +325,6 @@ cloudDensity.addEventListener("input", () => {
 const planet=$("planet");
   const ringElement = document.querySelector(".planet-ring");
 
-ringColor.addEventListener("input", () => {
-  ringElement.style.setProperty("--ring-color", ringColor.value);
-});
-
-ringThickness.addEventListener("input", () => {
-  ringElement.style.setProperty("--ring-thickness", ringThickness.value + "px");
-});
   $("applyPreset").addEventListener("click", () => {
 
   const preset = $("planetPreset").value;
